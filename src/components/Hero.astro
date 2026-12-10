@@ -25,22 +25,39 @@ const defaultRegisterHref = buildRegisterHref('/registro', 'free');
     </div>
 
     <figure class="hero-mockup">
-      <img
-        class="illus-light"
-        src="/assets/mockups/mockup-hero-suite.png"
-        alt="Vista previa de CierreMes en escritorio y móvil en modo claro"
-        width="2200"
-        height="1220"
-        decoding="async"
-      />
-      <img
-        class="illus-dark"
-        src="/assets/mockups/mockup-hero-suite-dark.png"
-        alt="Vista previa de CierreMes en escritorio y móvil en modo oscuro"
-        width="2200"
-        height="1220"
-        decoding="async"
-      />
+      <picture class="illus-light">
+        <source
+          type="image/webp"
+          srcset="/assets/mockups/mockup-hero-suite-640.webp 640w, /assets/mockups/mockup-hero-suite-1100.webp 1100w"
+          sizes="(max-width: 959px) 100vw, 45vw"
+        />
+        <img
+          class="illus-light"
+          src="/assets/mockups/mockup-hero-suite.png"
+          alt="Vista previa de CierreMes en escritorio y móvil en modo claro"
+          width="1100"
+          height="610"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <picture class="illus-dark">
+        <source
+          type="image/webp"
+          srcset="/assets/mockups/mockup-hero-suite-dark-640.webp 640w, /assets/mockups/mockup-hero-suite-dark-1100.webp 1100w"
+          sizes="(max-width: 959px) 100vw, 45vw"
+        />
+        <img
+          class="illus-dark"
+          src="/assets/mockups/mockup-hero-suite-dark.png"
+          alt="Vista previa de CierreMes en escritorio y móvil en modo oscuro"
+          width="1100"
+          height="610"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
     </figure>
   </div>
 </section>

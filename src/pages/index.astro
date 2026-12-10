@@ -63,6 +63,15 @@ const jsonLd = {
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={`${siteUrl}/`} />
     <link rel="icon" type="image/svg+xml" href="/assets/logos/logo-app-icon.svg" />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/mockups/mockup-hero-suite-1100.webp"
+      type="image/webp"
+      imagesrcset="/assets/mockups/mockup-hero-suite-640.webp 640w, /assets/mockups/mockup-hero-suite-1100.webp 1100w"
+      imagesizes="(max-width: 959px) 100vw, 45vw"
+      fetchpriority="high"
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
