@@ -1,5 +1,14 @@
 ---
 import '../styles/landing.css';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Showcase from '../components/Showcase.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Pricing from '../components/Pricing.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
 
 const siteUrl = 'https://cierremes.app';
 const pageTitle = 'CierreMes — Finanzas personales mensuales sin planillas';
@@ -22,14 +31,16 @@ const jsonLd = {
       name: 'Plan Gratis',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Hasta 3 cuentas activas en tu moneda base, movimientos ilimitados y presupuestos por categoría.',
+      description:
+        'Hasta 3 cuentas activas en tu moneda base, movimientos ilimitados y presupuestos por categoría.',
     },
     {
       '@type': 'Offer',
       name: 'Plan Pro Mensual',
       price: '4.90',
       priceCurrency: 'USD',
-      description: 'Cuentas y tarjetas ilimitadas, cuotas 1/N, conciliación de resumen y recordatorios automáticos.',
+      description:
+        'Cuentas y tarjetas ilimitadas, cuotas 1/N, conciliación de resumen y recordatorios automáticos.',
     },
     {
       '@type': 'Offer',
@@ -92,498 +103,41 @@ const jsonLd = {
   <body>
     <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-    <header class="lp-header">
-      <div class="lp-nav-bar">
-        <a href="/" class="brand-link" aria-label="CierreMes inicio">
-          <svg
-            class="brand-logo-h"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 320 64"
-            role="img"
-            aria-label="CierreMes"
-          >
-            <g transform="translate(8, 8)">
-              <path
-                d="M 35.5 14.5 A 15 15 0 1 0 35.5 33.5"
-                fill="none"
-                stroke="var(--ink)"
-                stroke-width="4.5"
-                stroke-linecap="round"
-              />
-              <path
-                d="M 22 24.5 L 27.5 30 L 40 16.5"
-                fill="none"
-                stroke="var(--brand)"
-                stroke-width="4.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </g>
-            <text
-              x="68"
-              y="43"
-              font-family="Liberation Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-              font-size="34"
-              letter-spacing="-0.8"
-            >
-              <tspan font-weight="700" fill="var(--ink)">Cierre</tspan><tspan font-weight="400" fill="var(--brand)">Mes</tspan>
-            </text>
-          </svg>
-        </a>
-
-        <nav id="mobile-menu" class="lp-nav-links" aria-label="Navegación principal">
-          <a href="#funciones">Funciones</a>
-          <a href="#como-funciona">Cómo funciona</a>
-          <a href="#precios">Precios</a>
-          <a href="#faq">Preguntas frecuentes</a>
-          <div class="mobile-menu-actions">
-            <a href="#precios" data-app-link="login" class="btn btn-outline btn-block">Iniciar sesión</a>
-            <a href="#precios" data-app-link="register" class="btn btn-primary btn-block">Crear cuenta gratis</a>
-          </div>
-        </nav>
-
-        <div class="lp-nav-actions">
-          <button
-            type="button"
-            class="icon-btn"
-            data-theme-toggle
-            aria-label="Cambiar tema claro u oscuro"
-          >
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-            </svg>
-          </button>
-
-          <a href="#precios" data-app-link="login" class="btn btn-outline btn-sm nav-login-desktop">
-            Iniciar sesión
-          </a>
-          <a href="#precios" data-app-link="register" class="btn btn-primary btn-sm nav-cta-desktop">
-            Crear cuenta gratis
-          </a>
-
-          <button
-            type="button"
-            class="icon-btn menu-toggle-btn"
-            data-menu-toggle
-            aria-controls="mobile-menu"
-            aria-expanded="false"
-            aria-label="Abrir menú de navegación"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
+    <Header />
 
     <main id="contenido-principal">
-      <!-- HERO -->
-      <section class="lp-section">
-        <div class="lp-container lp-hero">
-          <div>
-            <div class="lp-kicker">Finanzas personales mensuales · Sin planillas</div>
-            <h1 class="lp-h1">Entiende tu mes financiero en segundos, sin hojas de cálculo.</h1>
-            <p class="lp-lead">
-              <span data-brand>CierreMes</span> centraliza tus ingresos, egresos, cuentas en distintas monedas,
-              presupuestos y cuotas de tarjeta de crédito en un libro mensual claro y privado.
-            </p>
-            <div class="lp-cta-row">
-              <a href="#precios" data-app-link="register" class="btn btn-primary">Empezar gratis</a>
-              <a href="#funciones" data-app-link="demo" class="btn btn-outline">Explorar demostración</a>
-            </div>
-            <p class="lp-note">
-              Sin tarjeta requerida para el plan gratuito · Configuración en menos de 3 minutos.
-            </p>
-          </div>
-
-          <figure class="hero-mockup">
-            <img
-              class="illus-light"
-              src="/assets/mockups/mockup-hero-suite.png"
-              alt="Vista previa de CierreMes en escritorio y móvil en modo claro"
-              width="2200"
-              height="1220"
-              decoding="async"
-            />
-            <img
-              class="illus-dark"
-              src="/assets/mockups/mockup-hero-suite-dark.png"
-              alt="Vista previa de CierreMes en escritorio y móvil en modo oscuro"
-              width="2200"
-              height="1220"
-              decoding="async"
-            />
-          </figure>
-        </div>
-      </section>
-
-      <!-- FUNCIONES -->
-      <section id="funciones" data-section="funciones" class="lp-section">
-        <div class="lp-container">
-          <h2 class="lp-h2">Diseñado para el control real de tu dinero</h2>
-          <p class="lp-sub">
-            Cada función responde a un problema concreto de las finanzas personales mensuales, sin menús
-            innecesarios ni funciones empresariales.
-          </p>
-          <div class="feat-grid">
-            <article class="feat-item" data-feature>
-              <div class="feat-num">01</div>
-              <h3 class="feat-title">Tablero y vista mensual consistentes</h3>
-              <p class="feat-desc">
-                Ingresos, egresos, neto, saldos y variaciones coinciden al centavo. Configura tu día de inicio de
-                mes del 1 al 28.
-              </p>
-            </article>
-            <article class="feat-item" data-feature>
-              <div class="feat-num">02</div>
-              <h3 class="feat-title">Tarjetas, cuotas 1/N y conciliación</h3>
-              <p class="feat-desc">
-                Registra compras en cuotas en moneda local o pago único en USD, suscripciones recurrentes, fechas de
-                cierre por mes y conciliación con el resumen del banco.
-              </p>
-            </article>
-            <article class="feat-item" data-feature>
-              <div class="feat-num">03</div>
-              <h3 class="feat-title">Multimoneda con consolidación clara</h3>
-              <p class="feat-desc">
-                Administra cuentas en ARS, USD o EUR. El tipo de cambio al pagar la tarjeta se guarda sin alterar tu
-                historial.
-              </p>
-            </article>
-            <article class="feat-item" data-feature>
-              <div class="feat-num">04</div>
-              <h3 class="feat-title">Presupuestos con alertas tempranas</h3>
-              <p class="feat-desc">
-                Define límites mensuales por categoría con aviso al 80 % y al 100 %, sin bloquear tus registros y
-                excluyendo pendientes.
-              </p>
-            </article>
-            <article class="feat-item" data-feature>
-              <div class="feat-num">05</div>
-              <h3 class="feat-title">Transferencias internas y a terceros</h3>
-              <p class="feat-desc">
-                Mueve dinero entre cuentas propias sin inflar tus gastos, o registra transferencias externas con
-                contraparte y alias/CBU opcional.
-              </p>
-            </article>
-            <article class="feat-item" data-feature>
-              <div class="feat-num">06</div>
-              <h3 class="feat-title">Reportes, importación y exportación</h3>
-              <p class="feat-desc">
-                Analiza tu evolución de 12 meses, importa movimientos desde Excel/CSV y exporta tus reportes cuando
-                lo necesites.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ILUSTRACIONES EN FOCO -->
-      <section class="lp-section">
-        <div class="lp-container">
-          <h2 class="lp-h2">Cada parte de tu mes, en su lugar</h2>
-          <p class="lp-sub">
-            Ahorro, cuotas de tarjeta, suscripciones y cierre mensual con la misma claridad visual en modo claro y
-            oscuro.
-          </p>
-          <div class="illus-grid">
-            <figure class="illus-card">
-              <div class="illus-frame">
-                <img
-                  class="illus-light"
-                  src="/assets/imagenes/ahorro-light.png"
-                  alt="Ahorro mensual en CierreMes"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  class="illus-dark"
-                  src="/assets/imagenes/ahorro-dark.png"
-                  alt="Ahorro mensual en CierreMes en modo oscuro"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption class="illus-body">
-                <div class="illus-title">Ahorro</div>
-                <p class="illus-desc">
-                  Visualiza tu margen mensual real y separa reservas en tu moneda base o en USD.
-                </p>
-              </figcaption>
-            </figure>
-
-            <figure class="illus-card">
-              <div class="illus-frame">
-                <img
-                  class="illus-light"
-                  src="/assets/imagenes/cuotas-light.png"
-                  alt="Cuotas de tarjeta de crédito en CierreMes"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  class="illus-dark"
-                  src="/assets/imagenes/cuotas-dark.png"
-                  alt="Cuotas de tarjeta de crédito en CierreMes en modo oscuro"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption class="illus-body">
-                <div class="illus-title">Cuotas de tarjeta</div>
-                <p class="illus-desc">
-                  Seguimiento 1/N por fecha de cierre y aviso de cuotas próximas a terminar.
-                </p>
-              </figcaption>
-            </figure>
-
-            <figure class="illus-card">
-              <div class="illus-frame">
-                <img
-                  class="illus-light"
-                  src="/assets/imagenes/suscripciones-light.png"
-                  alt="Suscripciones recurrentes en CierreMes"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  class="illus-dark"
-                  src="/assets/imagenes/suscripciones-dark.png"
-                  alt="Suscripciones recurrentes en CierreMes en modo oscuro"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption class="illus-body">
-                <div class="illus-title">Suscripciones</div>
-                <p class="illus-desc">
-                  Servicios recurrentes en ARS o USD imputados automáticamente al resumen correspondiente.
-                </p>
-              </figcaption>
-            </figure>
-
-            <figure class="illus-card">
-              <div class="illus-frame">
-                <img
-                  class="illus-light"
-                  src="/assets/imagenes/cierre-mes-light.png"
-                  alt="Cierre del mes en CierreMes"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <img
-                  class="illus-dark"
-                  src="/assets/imagenes/cierre-mes-dark.png"
-                  alt="Cierre del mes en CierreMes en modo oscuro"
-                  width="1600"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption class="illus-body">
-                <div class="illus-title">Cierre del mes</div>
-                <p class="illus-desc">
-                  Concilia resúmenes y entiende en qué se fue tu dinero en menos de diez minutos.
-                </p>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- CÓMO FUNCIONA EN 3 PASOS -->
-      <section id="como-funciona" data-section="como-funciona" class="lp-section">
-        <div class="lp-container">
-          <h2 class="lp-h2">Cómo funciona en 3 pasos</h2>
-          <p class="lp-sub">Pasa de cero a tener claridad mensual en menos de tres minutos.</p>
-          <div class="steps-grid">
-            <article class="step-box" data-step>
-              <div class="step-idx">1</div>
-              <h3 class="feat-title">Configura tus cuentas y moneda base</h3>
-              <p class="feat-desc">
-                Crea tus cuentas bancarias, billeteras, efectivo y tarjetas con su saldo inicial. Personaliza las
-                categorías base a tu medida.
-              </p>
-            </article>
-            <article class="step-box" data-step>
-              <div class="step-idx">2</div>
-              <h3 class="feat-title">Registra gastos, cuotas y suscripciones</h3>
-              <p class="feat-desc">
-                Carga un gasto desde el móvil en menos de 2 minutos. Las cuotas y suscripciones se asignan
-                automáticamente al cierre correspondiente.
-              </p>
-            </article>
-            <article class="step-box" data-step>
-              <div class="step-idx">3</div>
-              <h3 class="feat-title">Concilia y cierra tu mes con calma</h3>
-              <p class="feat-desc">
-                Recibe aviso 1 día antes del vencimiento de tu tarjeta, compara contra el resumen del banco y revisa
-                en qué se fue tu dinero.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- PRECIOS -->
-      <section id="precios" data-section="precios" class="lp-section">
-        <div class="lp-container">
-          <h2 class="lp-h2">Planes simples y transparentes</h2>
-          <p class="lp-sub">
-            Empieza gratis y pasa a Pro solo cuando necesites conciliación avanzada, multimoneda ilimitada y
-            recordatorios automáticos.
-          </p>
-          <div class="price-grid">
-            <article class="price-card">
-              <div class="price-label">Plan Gratis</div>
-              <div class="price-val">Gratis</div>
-              <p class="price-desc">Ideal para llevar tu presupuesto mensual y gastos diarios.</p>
-              <ul class="price-list">
-                <li>Hasta 3 cuentas activas en tu moneda base</li>
-                <li>Movimientos ilimitados y categorías personalizadas</li>
-                <li>Tablero mensual y presupuestos por categoría</li>
-                <li>Exportación básica a CSV</li>
-              </ul>
-              <a href="#precios" data-app-link="register" class="btn btn-outline btn-block">Comenzar gratis</a>
-            </article>
-
-            <article class="price-card featured">
-              <div class="price-header">
-                <span class="price-label">Plan Pro Mensual</span>
-                <span class="badge-ok">Recomendado</span>
-              </div>
-              <div class="price-val num">
-                USD 4,90 <span class="price-period">/ mes</span>
-              </div>
-              <p class="price-desc">Control completo de tarjetas, cuotas, multimoneda y reportes.</p>
-              <ul class="price-list">
-                <li>Cuentas y tarjetas ilimitadas (ARS, USD, EUR)</li>
-                <li>Cuotas 1/N, suscripciones y previsualización por terminar</li>
-                <li>Subida y conciliación de resumen bancario (PDF/CSV/XLSX)</li>
-                <li>Aviso automático por correo 1 día antes del vencimiento</li>
-                <li>Importación y exportación completa Excel/CSV</li>
-              </ul>
-              <a href="#precios" data-app-link="register" class="btn btn-primary btn-block">
-                Probar Pro 14 días gratis
-              </a>
-            </article>
-
-            <article class="price-card">
-              <div class="price-label">Plan Pro Anual</div>
-              <div class="price-val num">
-                USD 49 <span class="price-period">/ año</span>
-              </div>
-              <p class="price-desc">Todo lo incluido en Pro con 2 meses de ahorro anual.</p>
-              <ul class="price-list">
-                <li>Todas las funciones del Plan Pro Mensual</li>
-                <li>Comparativa anual y evolución histórica extendida</li>
-                <li>Soporte prioritario y acceso anticipado a mejoras</li>
-              </ul>
-              <a href="#precios" data-app-link="register" class="btn btn-outline btn-block">Elegir plan anual</a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section id="faq" data-section="faq" class="lp-section">
-        <div class="lp-container">
-          <h2 class="lp-h2">Preguntas frecuentes</h2>
-          <p class="lp-sub">Respuestas directas sobre privacidad, bancos y tarjetas.</p>
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary class="faq-q" data-faq-q>
-                ¿Necesito conectar mis claves bancarias?
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </summary>
-              <div class="faq-a">
-                No. <span data-brand>CierreMes</span> nunca te pide credenciales bancarias. Puedes registrar
-                movimientos a mano, importar desde Excel/CSV o subir el archivo de tu resumen para conciliarlo de
-                forma privada.
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-q" data-faq-q>
-                ¿Cómo se contabilizan las compras en cuotas?
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </summary>
-              <div class="faq-a">
-                Cada cuota se imputa al mes en que vence su resumen según las fechas de cierre configuradas para tu
-                tarjeta. Así tu gasto mensual refleja lo que realmente pagas cada mes.
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-q" data-faq-q>
-                ¿Puedo usar cuentas en distintas monedas?
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </summary>
-              <div class="faq-a">
-                Sí. Cada cuenta mantiene su moneda original (por ejemplo ARS o USD) y el tablero consolida el total
-                en tu moneda base con el tipo de cambio que registres.
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary class="faq-q" data-faq-q>
-                ¿Puedo cancelar o exportar mis datos cuando quiera?
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </summary>
-              <div class="faq-a">
-                Sí. Tus datos te pertenecen: puedes exportar todos tus movimientos a Excel/CSV en cualquier momento y
-                eliminar tu cuenta de forma definitiva desde tu perfil.
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <!-- CTA FINAL -->
-      <section class="lp-cta-band">
-        <div class="lp-container">
-          <h2 class="lp-h2">Empieza tu próximo mes con claridad total</h2>
-          <p class="lp-cta-sub">
-            Crea tu cuenta en menos de un minuto, carga tus cuentas iniciales y deja atrás las planillas manuales.
-          </p>
-          <a href="#precios" data-app-link="register" class="btn btn-primary">Crear cuenta gratis</a>
-        </div>
-      </section>
+      <Hero />
+      <Features />
+      <Showcase />
+      <HowItWorks />
+      <Pricing />
+      <Faq />
+      <FinalCta />
     </main>
 
-    <footer class="lp-footer">
-      <span>© 2026 <span data-brand>CierreMes</span> · Finanzas personales privadas</span>
-      <div class="lp-footer-links">
-        <a href="#funciones">Funciones</a>
-        <a href="#precios">Precios</a>
-        <a href="#faq">Preguntas frecuentes</a>
-        <a href="#precios" data-app-link="login">Iniciar sesión</a>
-        <a href="#precios" data-app-link="register">Registrarse</a>
-      </div>
-    </footer>
+    <Footer />
 
     <script is:inline>
       (function () {
+        function normalizePlan(raw) {
+          var v = String(raw || '').trim().toLowerCase();
+          return v === 'pro' ? 'pro' : 'free';
+        }
+
+        function buildRegisterUrl(registerBase, plan) {
+          var validPlan = normalizePlan(plan);
+          var sep = registerBase.indexOf('?') === -1 ? '?' : '&';
+          return registerBase + sep + 'plan=' + validPlan;
+        }
+
+        // Validate ?plan= query param on landing (fallback to 'free')
+        var params = new URLSearchParams(window.location.search);
+        var selectedPlan = normalizePlan(params.get('plan'));
+        var pricingSection = document.getElementById('precios');
+        if (pricingSection) {
+          pricingSection.setAttribute('data-selected-plan', selectedPlan);
+        }
+
         // Theme toggle
         var themeBtn = document.querySelector('[data-theme-toggle]');
         if (themeBtn) {
@@ -628,14 +182,20 @@ const jsonLd = {
             }
             if (cfg.appUrl) {
               var base = String(cfg.appUrl).replace(/\/$/, '');
-              var map = {
-                login: base + (cfg.loginPath || '/login'),
-                register: base + (cfg.registerPath || '/registro'),
-                demo: base + (cfg.demoPath || '/tablero'),
-              };
+              var loginUrl = base + (cfg.loginPath || '/login');
+              var registerBase = base + (cfg.registerPath || '/registro');
+              var demoUrl = base + (cfg.demoPath || '/tablero');
+
               document.querySelectorAll('[data-app-link]').forEach(function (a) {
                 var key = a.getAttribute('data-app-link');
-                if (key && map[key]) a.setAttribute('href', map[key]);
+                if (key === 'login') {
+                  a.setAttribute('href', loginUrl);
+                } else if (key === 'demo') {
+                  a.setAttribute('href', demoUrl);
+                } else if (key === 'register') {
+                  var plan = a.getAttribute('data-plan') || selectedPlan;
+                  a.setAttribute('href', buildRegisterUrl(registerBase, plan));
+                }
               });
             }
           })

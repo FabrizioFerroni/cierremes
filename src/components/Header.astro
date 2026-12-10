@@ -1,0 +1,96 @@
+---
+import { buildRegisterHref } from '../lib/plan';
+
+const defaultRegisterHref = buildRegisterHref('/registro', 'free');
+---
+
+<header class="lp-header">
+  <div class="lp-nav-bar">
+    <a href="/" class="brand-link" aria-label="CierreMes inicio">
+      <svg
+        class="brand-logo-h"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 320 64"
+        role="img"
+        aria-label="CierreMes"
+      >
+        <g transform="translate(8, 8)">
+          <path
+            d="M 35.5 14.5 A 15 15 0 1 0 35.5 33.5"
+            fill="none"
+            stroke="var(--ink)"
+            stroke-width="4.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 22 24.5 L 27.5 30 L 40 16.5"
+            fill="none"
+            stroke="var(--brand)"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </g>
+        <text
+          x="68"
+          y="43"
+          font-family="Liberation Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+          font-size="34"
+          letter-spacing="-0.8"
+        >
+          <tspan font-weight="700" fill="var(--ink)">Cierre</tspan><tspan font-weight="400" fill="var(--brand)">Mes</tspan>
+        </text>
+      </svg>
+    </a>
+
+    <nav id="mobile-menu" class="lp-nav-links" aria-label="Navegación principal">
+      <a href="#funciones">Funciones</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="#faq">Preguntas frecuentes</a>
+      <div class="mobile-menu-actions">
+        <a href="/login" data-app-link="login" class="btn btn-outline btn-block">Iniciar sesión</a>
+        <a href={defaultRegisterHref} data-app-link="register" data-plan="free" class="btn btn-primary btn-block">
+          Crear cuenta gratis
+        </a>
+      </div>
+    </nav>
+
+    <div class="lp-nav-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        data-theme-toggle
+        aria-label="Cambiar tema claro u oscuro"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+
+      <a href="/login" data-app-link="login" class="btn btn-outline btn-sm nav-login-desktop">
+        Iniciar sesión
+      </a>
+      <a href={defaultRegisterHref} data-app-link="register" data-plan="free" class="btn btn-primary btn-sm nav-cta-desktop">
+        Crear cuenta gratis
+      </a>
+
+      <button
+        type="button"
+        class="icon-btn menu-toggle-btn"
+        data-menu-toggle
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

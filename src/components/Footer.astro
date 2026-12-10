@@ -1,0 +1,16 @@
+---
+import { buildRegisterHref } from '../lib/plan';
+
+const defaultRegisterHref = buildRegisterHref('/registro', 'free');
+---
+
+<footer class="lp-footer">
+  <span>© 2026 <span data-brand>CierreMes</span> · Finanzas personales privadas</span>
+  <div class="lp-footer-links">
+    <a href="#funciones">Funciones</a>
+    <a href="#precios">Precios</a>
+    <a href="#faq">Preguntas frecuentes</a>
+    <a href="/login" data-app-link="login">Iniciar sesión</a>
+    <a href={defaultRegisterHref} data-app-link="register" data-plan="free">Registrarse</a>
+  </div>
+</footer>

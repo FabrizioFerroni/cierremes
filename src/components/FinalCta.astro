@@ -1,0 +1,17 @@
+---
+import { buildRegisterHref } from '../lib/plan';
+
+const defaultRegisterHref = buildRegisterHref('/registro', 'free');
+---
+
+<section class="lp-cta-band">
+  <div class="lp-container">
+    <h2 class="lp-h2">Empieza tu próximo mes con claridad total</h2>
+    <p class="lp-cta-sub">
+      Crea tu cuenta en menos de un minuto, carga tus cuentas iniciales y deja atrás las planillas manuales.
+    </p>
+    <a href={defaultRegisterHref} data-app-link="register" data-plan="free" class="btn btn-primary">
+      Crear cuenta gratis
+    </a>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+---
+import { buildRegisterHref } from '../lib/plan';
+
+const defaultRegisterHref = buildRegisterHref('/registro', 'free');
+---
+
+<section class="lp-section">
+  <div class="lp-container lp-hero">
+    <div>
+      <div class="lp-kicker">Finanzas personales mensuales · Sin planillas</div>
+      <h1 class="lp-h1">Entiende tu mes financiero en segundos, sin hojas de cálculo.</h1>
+      <p class="lp-lead">
+        <span data-brand>CierreMes</span> centraliza tus ingresos, egresos, cuentas en distintas monedas,
+        presupuestos y cuotas de tarjeta de crédito en un libro mensual claro y privado.
+      </p>
+      <div class="lp-cta-row">
+        <a href={defaultRegisterHref} data-app-link="register" data-plan="free" class="btn btn-primary">
+          Empezar gratis
+        </a>
+        <a href="#funciones" data-app-link="demo" class="btn btn-outline">Explorar demostración</a>
+      </div>
+      <p class="lp-note">
+        Sin tarjeta requerida para el plan gratuito · Configuración en menos de 3 minutos.
+      </p>
+    </div>
+
+    <figure class="hero-mockup">
+      <img
+        class="illus-light"
+        src="/assets/mockups/mockup-hero-suite.png"
+        alt="Vista previa de CierreMes en escritorio y móvil en modo claro"
+        width="2200"
+        height="1220"
+        decoding="async"
+      />
+      <img
+        class="illus-dark"
+        src="/assets/mockups/mockup-hero-suite-dark.png"
+        alt="Vista previa de CierreMes en escritorio y móvil en modo oscuro"
+        width="2200"
+        height="1220"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>

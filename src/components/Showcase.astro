@@ -1,0 +1,72 @@
+---
+const items = [
+  {
+    title: 'Ahorro',
+    desc: 'Visualiza tu margen mensual real y separa reservas en tu moneda base o en USD.',
+    light: '/assets/imagenes/ahorro-light.png',
+    dark: '/assets/imagenes/ahorro-dark.png',
+    alt: 'Ahorro mensual en CierreMes',
+  },
+  {
+    title: 'Cuotas de tarjeta',
+    desc: 'Seguimiento 1/N por fecha de cierre y aviso de cuotas próximas a terminar.',
+    light: '/assets/imagenes/cuotas-light.png',
+    dark: '/assets/imagenes/cuotas-dark.png',
+    alt: 'Cuotas de tarjeta de crédito en CierreMes',
+  },
+  {
+    title: 'Suscripciones',
+    desc: 'Servicios recurrentes en ARS o USD imputados automáticamente al resumen correspondiente.',
+    light: '/assets/imagenes/suscripciones-light.png',
+    dark: '/assets/imagenes/suscripciones-dark.png',
+    alt: 'Suscripciones recurrentes en CierreMes',
+  },
+  {
+    title: 'Cierre del mes',
+    desc: 'Concilia resúmenes y entiende en qué se fue tu dinero en menos de diez minutos.',
+    light: '/assets/imagenes/cierre-mes-light.png',
+    dark: '/assets/imagenes/cierre-mes-dark.png',
+    alt: 'Cierre del mes en CierreMes',
+  },
+];
+---
+
+<section class="lp-section">
+  <div class="lp-container">
+    <h2 class="lp-h2">Cada parte de tu mes, en su lugar</h2>
+    <p class="lp-sub">
+      Ahorro, cuotas de tarjeta, suscripciones y cierre mensual con la misma claridad visual en modo claro y
+      oscuro.
+    </p>
+    <div class="illus-grid">
+      {items.map((item) => (
+        <figure class="illus-card">
+          <div class="illus-frame">
+            <img
+              class="illus-light"
+              src={item.light}
+              alt={item.alt}
+              width="1600"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="illus-dark"
+              src={item.dark}
+              alt={`${item.alt} en modo oscuro`}
+              width="1600"
+              height="1200"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="illus-body">
+            <div class="illus-title">{item.title}</div>
+            <p class="illus-desc">{item.desc}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

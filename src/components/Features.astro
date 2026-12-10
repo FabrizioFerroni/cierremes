@@ -1,0 +1,53 @@
+---
+const features = [
+  {
+    num: '01',
+    title: 'Tablero y vista mensual consistentes',
+    desc: 'Ingresos, egresos, neto, saldos y variaciones coinciden al centavo. Configura tu día de inicio de mes del 1 al 28.',
+  },
+  {
+    num: '02',
+    title: 'Tarjetas, cuotas 1/N y conciliación',
+    desc: 'Registra compras en cuotas en moneda local o pago único en USD, suscripciones recurrentes, fechas de cierre por mes y conciliación con el resumen del banco.',
+  },
+  {
+    num: '03',
+    title: 'Multimoneda con consolidación clara',
+    desc: 'Administra cuentas en ARS, USD o EUR. El tipo de cambio al pagar la tarjeta se guarda sin alterar tu historial.',
+  },
+  {
+    num: '04',
+    title: 'Presupuestos con alertas tempranas',
+    desc: 'Define límites mensuales por categoría con aviso al 80 % y al 100 %, sin bloquear tus registros y excluyendo pendientes.',
+  },
+  {
+    num: '05',
+    title: 'Transferencias internas y a terceros',
+    desc: 'Mueve dinero entre cuentas propias sin inflar tus gastos, o registra transferencias externas con contraparte y alias/CBU opcional.',
+  },
+  {
+    num: '06',
+    title: 'Reportes, importación y exportación',
+    desc: 'Analiza tu evolución de 12 meses, importa movimientos desde Excel/CSV y exporta tus reportes cuando lo necesites.',
+  },
+];
+---
+
+<section id="funciones" data-section="funciones" class="lp-section">
+  <div class="lp-container">
+    <h2 class="lp-h2">Diseñado para el control real de tu dinero</h2>
+    <p class="lp-sub">
+      Cada función responde a un problema concreto de las finanzas personales mensuales, sin menús
+      innecesarios ni funciones empresariales.
+    </p>
+    <div class="feat-grid">
+      {features.map((item) => (
+        <article class="feat-item" data-feature>
+          <div class="feat-num">{item.num}</div>
+          <h3 class="feat-title">{item.title}</h3>
+          <p class="feat-desc">{item.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
