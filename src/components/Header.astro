@@ -2,6 +2,8 @@
 import { buildRegisterHref } from '../lib/plan';
 
 const defaultRegisterHref = buildRegisterHref('/registro', 'free');
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '/index.html';
+const sectionPrefix = isHome ? '' : '/';
 ---
 
 <header class="lp-header">
@@ -44,10 +46,10 @@ const defaultRegisterHref = buildRegisterHref('/registro', 'free');
     </a>
 
     <nav id="mobile-menu" class="lp-nav-links" aria-label="Navegación principal">
-      <a href="#funciones">Funciones</a>
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#precios">Precios</a>
-      <a href="#faq">Preguntas frecuentes</a>
+      <a href={`${sectionPrefix}#funciones`}>Funciones</a>
+      <a href={`${sectionPrefix}#como-funciona`}>Cómo funciona</a>
+      <a href={`${sectionPrefix}#precios`}>Precios</a>
+      <a href={`${sectionPrefix}#faq`}>Preguntas frecuentes</a>
       <div class="mobile-menu-actions">
         <a href="/login" data-app-link="login" class="btn btn-outline btn-block">Iniciar sesión</a>
         <a href={defaultRegisterHref} data-app-link="register" data-plan="free" class="btn btn-primary btn-block">
@@ -97,3 +99,42 @@ const defaultRegisterHref = buildRegisterHref('/registro', 'free');
     </div>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    if (window.__cierremesHeaderInit) return;
+    window.__cierremesHeaderInit = true;
+
+    var themeBtn = document.querySelector('[data-theme-toggle]');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme') || 'light';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+          localStorage.setItem('cierremes_theme', next);
+        } catch (e) {}
+      });
+    }
+
+    var menuBtn = document.querySelector('[data-menu-toggle]');
+    var mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      function setMenuState(isOpen) {
+        mobileMenu.classList.toggle('open', isOpen);
+        menuBtn.classList.toggle('is-open', isOpen);
+        menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        menuBtn.setAttribute('data-state', isOpen ? 'open' : 'closed');
+      }
+      menuBtn.addEventListener('click', function () {
+        setMenuState(!mobileMenu.classList.contains('open'));
+      });
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuState(false);
+        });
+      });
+    }
+  })();
+</script>
