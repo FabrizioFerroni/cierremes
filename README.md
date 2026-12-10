@@ -1,8 +1,8 @@
 # CierreMes — Landing Page
 
-Sitio público estático de **CierreMes** (`https://cierremes.app`), construido con **Astro** y verificado con una suite automatizada de **Playwright**.
+Landing page pública estática de **CierreMes** (`https://cierremes.app`), construida con **Astro** y verificada con una suite automatizada de **Playwright**.
 
-## ¿Qué es CierreMes y qué incluye este repositorio?
+## ¿Qué es CierreMes?
 
 **CierreMes** es una aplicación web de finanzas personales mensuales sin planillas. Permite centralizar en un solo libro mensual:
 
@@ -12,12 +12,7 @@ Sitio público estático de **CierreMes** (`https://cierremes.app`), construido 
 - Suscripciones y gastos recurrentes mensuales.
 - Presupuestos por categoría con alertas al 80 % y al 100 %, reportes e importación/exportación en Excel/CSV.
 
-**Este repositorio contiene exclusivamente la landing pública** (`https://cierremes.app`), aislada de la aplicación principal (`https://app.cierremes.app`, que vive en su propio repositorio). Su objetivo es:
-
-- Posicionamiento orgánico en buscadores (**SEO** técnico completo, metadatos Open Graph / Twitter Cards, `robots.txt`, `sitemap.xml` y datos estructurados JSON-LD `SoftwareApplication`).
-- Carga instantánea (**Core Web Vitals**): HTML estático pre-renderizado, hojas de estilo inlineadas en el build, precarga de la imagen LCP, `<picture>` con variantes WebP responsivas y menos de 5 KiB de JavaScript inline propio (sin frameworks de cliente).
-- **Accesibilidad WCAG 2.1 AA**, navegación completa por teclado, soporte `prefers-reduced-motion` y selector de tema claro/oscuro sin destello inicial (*FOUC*).
-- Páginas legales estáticas (`/privacidad` y `/terminos`) y lectura de configuración pública en tiempo de ejecución desde `/config.json` (sin secretos ni variables acopladas en tiempo de compilación).
+La landing presenta la propuesta de valor, funciones principales, planes (Gratis y Pro), preguntas frecuentes y páginas legales (`/privacidad` y `/terminos`), con foco en SEO técnico, carga estática rápida (CSS inlineado e imágenes WebP responsivas), accesibilidad WCAG 2.1 AA y soporte de tema claro/oscuro.
 
 ---
 
@@ -97,7 +92,7 @@ Genera el sitio estático optimizado dentro del directorio `dist/` (`index.html`
 npm run preview
 ```
 
-Sirve localmente la carpeta `dist/` ya compilada en `http://localhost:4321` (ejecuta `astro preview --host`) para validar el resultado exacto de producción antes de publicar.
+Sirve localmente la carpeta `dist/` ya compilada en `http://localhost:4321` (ejecuta `astro preview --host`) para validar el resultado exacto de producción.
 
 ### Ver la landing desde el celular en la red local (`--host`)
 
@@ -197,32 +192,3 @@ Puedes correr cada familia de pruebas de forma aislada según lo que estés modi
 ├── playwright.config.ts                 # Configuración del runner y servidor local de Playwright
 └── tsconfig.json                        # Configuración TypeScript estricta de Astro
 ```
-
----
-
-## Flujo de ramas, Pull Requests y protección
-
-El repositorio sigue un flujo de ramas cortas e integración controlada por entornos:
-
-1. **Ramas de trabajo cortas:** todo cambio parte en una rama específica (`feature/*`, `fix/*`, `docs/*`, `ci/*`, `chore/*`, `test/*`) con commits pequeños, atómicos (siguiendo *Conventional Commits*) y firmados.
-2. **Ramas de entorno protegidas (`dev`, `stg` y `prod`):**
-   - `dev`: integración continua de desarrollo.
-   - `stg`: validación de pre-producción en paridad con producción.
-   - `prod`: versión pública estable *(durante la puesta en marcha inicial del repositorio se opera contra `main` hasta habilitar la promoción completa entre `dev` → `stg` → `prod`)*.
-3. **Reglas de protección y bloqueo de merge:**
-   - Prohibido hacer *push* directo, *force-push* o eliminar ramas protegidas.
-   - Todo cambio entra exclusivamente mediante **Pull Request** con al menos **1 aprobación**, rama actualizada respecto a la base y todos los checks de CI en verde.
-   - La GitHub Action **CI** (`.github/workflows/ci.yml`, job `Build & Playwright Tests`) se ejecuta automáticamente en cada `pull_request`: instala dependencias con `npm ci`, instala los navegadores de Playwright, ejecuta `npm run build` y corre `npm run test:report`. **Si cualquier paso falla, el PR queda bloqueado hasta corregirlo.**
-   - Las promociones hacia `stg` y `prod` requieren confirmación explícita previa, además de aprobación manual en las reglas de protección del entorno `prod` en GitHub.
-4. **Seguridad y secretos:** no se almacenan claves, tokens, direcciones IP internas ni datos personales en el repositorio ni en el bundle estático. `public/config.json` solo expone rutas públicas de navegación hacia la aplicación.
-
----
-
-## Despliegue
-
-- **Plataforma destino:** **Cloudflare Pages**, sirviendo el dominio raíz **`https://cierremes.app`** (con redirección de `www.cierremes.app` a `cierremes.app`), separado de la aplicación web (`https://app.cierremes.app`) para optimizar la indexación en buscadores y la entrega desde CDN global.
-- **Estado actual:** **pendiente de configurar**. El workflow actual de GitHub Actions (`.github/workflows/ci.yml`) valida únicamente `pull_request` y **no realiza despliegues automáticos ni utiliza secretos de producción**.
-- **Parámetros previstos al conectar Cloudflare Pages:**
-  - Comando de compilación: `npm run build`
-  - Directorio de salida: `dist`
-  - Versión de Node.js: `22`
