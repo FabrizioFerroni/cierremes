@@ -838,6 +838,22 @@ svg {
   color: var(--ink-2);
 }
 
+.lp-footer-credit {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.lp-footer-credit-link {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lp-footer-credit-link:hover {
+  color: var(--ink);
+}
+
 .lp-footer-links {
   display: flex;
   flex-wrap: wrap;
