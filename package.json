@@ -8,11 +8,15 @@
     "build": "astro build",
     "preview": "astro preview --host",
     "test": "playwright test",
-    "test:report": "playwright test --reporter=line"
+    "test:report": "playwright test --reporter=line",
+    "prepare": "husky || true"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
     "@playwright/test": "^1.52.0",
-    "astro": "^5.7.0"
+    "astro": "^5.7.0",
+    "husky": "^9.1.7"
   }
 }

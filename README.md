@@ -25,6 +25,7 @@ La landing presenta la propuesta de valor, funciones principales, planes (Gratis
 | Tipado y utilidades | TypeScript | Configuración estricta de Astro y normalización/validación de planes (`?plan=free` / `?plan=pro`). |
 | Testing E2E y calidad | [Playwright](https://playwright.dev/) (`^1.52.0`) | Pruebas de diseño responsive, SEO, contenido, navegación móvil y presupuesto de rendimiento sobre Chromium. |
 | Auditoría de accesibilidad | [`@axe-core/playwright`](https://github.com/dequelabs/axe-core-npm) (`^4.10.2`) | Validación automática de reglas WCAG 2A y WCAG 2AA sin violaciones críticas ni serias. |
+| Hooks y commits | [Husky](https://typicode.github.io/husky/) + [commitlint](https://commitlint.js.org/) | Validación local de Conventional Commits y ejecución automática de build y tests antes de `git push`. |
 | Integración continua | GitHub Actions | Pipeline de validación automática (`npm ci`, build y suite completa de Playwright) en cada Pull Request. |
 
 ---
@@ -140,6 +141,19 @@ Puedes correr cada familia de pruebas de forma aislada según lo que estés modi
 
 ---
 
+## Commits
+
+Los mensajes de commit siguen **Conventional Commits** (`<tipo>(<alcance opcional>): <descripción>`) y se validan automáticamente con **Husky** y **commitlint** (configurados al ejecutar `npm ci` o `npm install`):
+
+- **Tipos permitidos:** `feat`, `fix`, `docs`, `chore`, `test`, `refactor`, `perf`, `ci`.
+- **Ejemplos válidos:** `feat(hero): agrega subtítulo de ahorro`, `fix(menu): corrige foco con teclado`, `docs(readme): actualiza comandos de prueba`.
+- **Hooks activos:**
+  - `pre-commit`: bloquea commits locales directos en `prod`, `stg` y `dev`.
+  - `commit-msg`: verifica el formato del mensaje con `commitlint`.
+  - `pre-push`: ejecuta `npm run build` y `npm run test:report` antes de enviar cambios al remoto.
+
+---
+
 ## Estructura de carpetas
 
 ```text
@@ -147,6 +161,10 @@ Puedes correr cada familia de pruebas de forma aislada según lo que estés modi
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                       # Pipeline de CI en Pull Requests (build + Playwright)
+├── .husky/
+│   ├── commit-msg                       # Valida Conventional Commits con commitlint
+│   ├── pre-commit                       # Impide commits directos en prod, stg y dev
+│   └── pre-push                         # Ejecuta build y suite de Playwright antes de push
 ├── public/
 │   ├── assets/
 │   │   ├── banners/                     # Imágenes Open Graph y cabeceras sociales
@@ -186,6 +204,7 @@ Puedes correr cada familia de pruebas de forma aislada según lo que estés modi
 │   ├── landing.plans.spec.ts            # Enlaces de registro con ?plan=free y ?plan=pro
 │   ├── landing.responsive.spec.ts       # Mobile-first 360/768/1280 y usabilidad móvil
 │   └── landing.seo.spec.ts              # Metadatos SEO, JSON-LD, robots.txt y sitemap.xml
+├── .commitlintrc.json                   # Reglas y tipos permitidos de Conventional Commits
 ├── astro.config.mjs                     # Configuración de Astro (site URL e inlineStylesheets)
 ├── package.json                         # Scripts y dependencias de desarrollo
 ├── package-lock.json                    # Lockfile determinista para npm ci
