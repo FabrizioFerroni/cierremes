@@ -1,0 +1,84 @@
+---
+import { buildRegisterHref } from '../lib/plan';
+
+const freeHref = buildRegisterHref('/registro', 'free');
+const proHref = buildRegisterHref('/registro', 'pro');
+---
+
+<section id="precios" data-section="precios" data-selected-plan="free" class="lp-section">
+  <div class="lp-container">
+    <h2 class="lp-h2">Planes simples y transparentes</h2>
+    <p class="lp-sub">
+      Empieza gratis y pasa a Pro solo cuando necesites conciliación avanzada, multimoneda ilimitada y
+      recordatorios automáticos.
+    </p>
+    <div class="price-grid">
+      <article class="price-card" data-plan-card="free">
+        <div class="price-label">Plan Gratis</div>
+        <div class="price-val">Gratis</div>
+        <p class="price-desc">Ideal para llevar tu presupuesto mensual y gastos diarios.</p>
+        <ul class="price-list">
+          <li>Hasta 3 cuentas activas en tu moneda base</li>
+          <li>Movimientos ilimitados y categorías personalizadas</li>
+          <li>Tablero mensual y presupuestos por categoría</li>
+          <li>Exportación básica a CSV</li>
+        </ul>
+        <a
+          href={freeHref}
+          data-app-link="register"
+          data-plan="free"
+          class="btn btn-outline btn-block"
+        >
+          Comenzar gratis
+        </a>
+      </article>
+
+      <article class="price-card featured" data-plan-card="pro">
+        <div class="price-header">
+          <span class="price-label">Plan Pro Mensual</span>
+          <span class="badge-ok">Recomendado</span>
+        </div>
+        <div class="price-val num">
+          USD 4,90 <span class="price-period">/ mes</span>
+        </div>
+        <p class="price-desc">Control completo de tarjetas, cuotas, multimoneda y reportes.</p>
+        <ul class="price-list">
+          <li>Cuentas y tarjetas ilimitadas (ARS, USD, EUR)</li>
+          <li>Cuotas 1/N, suscripciones y previsualización por terminar</li>
+          <li>Subida y conciliación de resumen bancario (PDF/CSV/XLSX)</li>
+          <li>Aviso automático por correo 1 día antes del vencimiento</li>
+          <li>Importación y exportación completa Excel/CSV</li>
+        </ul>
+        <a
+          href={proHref}
+          data-app-link="register"
+          data-plan="pro"
+          class="btn btn-primary btn-block"
+        >
+          Probar Pro 14 días gratis
+        </a>
+      </article>
+
+      <article class="price-card" data-plan-card="pro">
+        <div class="price-label">Plan Pro Anual</div>
+        <div class="price-val num">
+          USD 49 <span class="price-period">/ año</span>
+        </div>
+        <p class="price-desc">Todo lo incluido en Pro con 2 meses de ahorro anual.</p>
+        <ul class="price-list">
+          <li>Todas las funciones del Plan Pro Mensual</li>
+          <li>Comparativa anual y evolución histórica extendida</li>
+          <li>Soporte prioritario y acceso anticipado a mejoras</li>
+        </ul>
+        <a
+          href={proHref}
+          data-app-link="register"
+          data-plan="pro"
+          class="btn btn-outline btn-block"
+        >
+          Elegir plan anual
+        </a>
+      </article>
+    </div>
+  </div>
+</section>

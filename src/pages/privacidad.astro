@@ -1,0 +1,76 @@
+---
+import '../styles/landing.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const pageTitle = 'Política de privacidad — CierreMes';
+const pageDescription =
+  'Conoce cómo CierreMes protege tus datos personales y financieros, sin pedir claves bancarias ni compartir tu información.';
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href="https://cierremes.app/privacidad" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logos/logo-app-icon.svg" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved =
+            localStorage.getItem('theme') ||
+            localStorage.getItem('cierremes_theme') ||
+            localStorage.getItem('misgastos_theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <Header />
+
+    <main id="contenido-principal" class="legal-main">
+      <a href="/" class="legal-back">← Volver al inicio</a>
+      <h1 class="lp-h1">Política de privacidad</h1>
+      <p class="legal-meta">Última actualización: 10 de diciembre de 2026</p>
+
+      <section class="legal-section">
+        <h2>1. Qué información recopilamos</h2>
+        <p>
+          En CierreMes solo almacenamos los datos estrictamente necesarios para que gestiones tus finanzas
+          personales: tu correo electrónico de acceso, las cuentas, categorías, presupuestos y movimientos que
+          registres voluntariamente. Nunca solicitamos claves bancarias ni acceso directo a tus bancos.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>2. Cómo usamos y protegemos tus datos</h2>
+        <p>
+          Tu información financiera se utiliza exclusivamente para mostrarte tu tablero mensual, conciliaciones,
+          alertas de presupuesto y recordatorios de vencimiento. No vendemos ni compartimos tus datos con
+          terceros con fines publicitarios.
+        </p>
+      </section>
+
+      <section class="legal-section">
+        <h2>3. Tus derechos y eliminación de cuenta</h2>
+        <p>
+          Tus datos te pertenecen. Puedes exportar todos tus movimientos a Excel/CSV en cualquier momento y
+          solicitar la eliminación definitiva de tu cuenta y de toda la información asociada desde tu perfil o
+          escribiendo a hola@cierremes.app.
+        </p>
+      </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>

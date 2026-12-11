@@ -1,0 +1,200 @@
+---
+import '../styles/landing.css';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Showcase from '../components/Showcase.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Pricing from '../components/Pricing.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+
+const siteUrl = 'https://cierremes.app';
+const pageTitle = 'CierreMes — Finanzas personales mensuales sin planillas';
+const pageDescription =
+  'Centraliza ingresos, egresos, tarjetas en cuotas, presupuestos y cuentas multimoneda en un libro mensual claro y privado. Empieza gratis.';
+const ogImage = `${siteUrl}/assets/banners/banner-social-og-1200x630.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'CierreMes',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Web, Android, iOS',
+  url: siteUrl,
+  description: pageDescription,
+  inLanguage: 'es',
+  offers: [
+    {
+      '@type': 'Offer',
+      name: 'Plan Gratis',
+      price: '0',
+      priceCurrency: 'USD',
+      description:
+        'Hasta 3 cuentas activas en tu moneda base, movimientos ilimitados y presupuestos por categoría.',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Plan Pro Mensual',
+      price: '4.90',
+      priceCurrency: 'USD',
+      description:
+        'Cuentas y tarjetas ilimitadas, cuotas 1/N, conciliación de resumen y recordatorios automáticos.',
+    },
+    {
+      '@type': 'Offer',
+      name: 'Plan Pro Anual',
+      price: '49.00',
+      priceCurrency: 'USD',
+      description: 'Todas las funciones del Plan Pro con 2 meses de ahorro anual.',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={`${siteUrl}/`} />
+    <link rel="icon" type="image/svg+xml" href="/assets/logos/logo-app-icon.svg" />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/mockups/mockup-hero-suite-1100.webp"
+      type="image/webp"
+      imagesrcset="/assets/mockups/mockup-hero-suite-640.webp 640w, /assets/mockups/mockup-hero-suite-1100.webp 1100w"
+      imagesizes="(max-width: 959px) 100vw, 45vw"
+      fetchpriority="high"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CierreMes" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={`${siteUrl}/`} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Theme init before paint to avoid flash and respect prefers-color-scheme -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved =
+            localStorage.getItem('theme') ||
+            localStorage.getItem('cierremes_theme') ||
+            localStorage.getItem('misgastos_theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <Header />
+
+    <main id="contenido-principal">
+      <Hero />
+      <Features />
+      <Showcase />
+      <HowItWorks />
+      <Pricing />
+      <Faq />
+      <FinalCta />
+    </main>
+
+    <Footer />
+    <BackToTop />
+
+    <script is:inline>
+      (function () {
+        function normalizePlan(raw) {
+          var v = String(raw || '').trim().toLowerCase();
+          return v === 'pro' ? 'pro' : 'free';
+        }
+
+        function buildRegisterUrl(registerBase, plan) {
+          var validPlan = normalizePlan(plan);
+          var sep = registerBase.indexOf('?') === -1 ? '?' : '&';
+          return registerBase + sep + 'plan=' + validPlan;
+        }
+
+        // Validate ?plan= query param on landing (fallback to 'free')
+        var params = new URLSearchParams(window.location.search);
+        var selectedPlan = normalizePlan(params.get('plan'));
+        var pricingSection = document.getElementById('precios');
+        if (pricingSection) {
+          pricingSection.setAttribute('data-selected-plan', selectedPlan);
+        }
+
+        // Back to top button
+        var backToTopBtn = document.querySelector('[data-back-to-top]');
+        if (backToTopBtn) {
+          function updateBackToTop() {
+            backToTopBtn.hidden = window.scrollY <= 300;
+          }
+          updateBackToTop();
+          window.addEventListener('scroll', updateBackToTop, { passive: true });
+          backToTopBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          });
+        }
+
+        // Runtime config.json (no build-time env vars)
+        fetch('/config.json')
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .then(function (cfg) {
+            if (!cfg) return;
+            if (cfg.brandName) {
+              document.querySelectorAll('[data-brand]').forEach(function (el) {
+                el.textContent = cfg.brandName;
+              });
+            }
+            if (cfg.appUrl) {
+              var base = String(cfg.appUrl).replace(/\/$/, '');
+              var loginUrl = base + (cfg.loginPath || '/login');
+              var registerBase = base + (cfg.registerPath || '/registro');
+              var demoUrl = base + (cfg.demoPath || '/tablero');
+
+              document.querySelectorAll('[data-app-link]').forEach(function (a) {
+                var key = a.getAttribute('data-app-link');
+                if (key === 'login') {
+                  a.setAttribute('href', loginUrl);
+                } else if (key === 'demo') {
+                  a.setAttribute('href', demoUrl);
+                } else if (key === 'register') {
+                  var plan = a.getAttribute('data-plan') || selectedPlan;
+                  a.setAttribute('href', buildRegisterUrl(registerBase, plan));
+                }
+              });
+            }
+          })
+          .catch(function () {});
+      })();
+    </script>
+  </body>
+</html>
