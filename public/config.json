@@ -1,0 +1,7 @@
+{
+  "brandName": "CierreMes",
+  "appUrl": "https://app.cierremes.app",
+  "loginPath": "/login",
+  "registerPath": "/registro",
+  "demoPath": "/tablero"
+}

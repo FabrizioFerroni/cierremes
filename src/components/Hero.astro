@@ -1,0 +1,63 @@
+---
+import { buildRegisterHref } from '../lib/plan';
+
+const defaultRegisterHref = buildRegisterHref('/registro', 'free');
+---
+
+<section class="lp-section">
+  <div class="lp-container lp-hero">
+    <div>
+      <div class="lp-kicker">Finanzas personales mensuales · Sin planillas</div>
+      <h1 class="lp-h1">Entiende tu mes financiero en segundos, sin hojas de cálculo.</h1>
+      <p class="lp-lead">
+        <span data-brand>CierreMes</span> centraliza tus ingresos, egresos, cuentas en distintas monedas,
+        presupuestos y cuotas de tarjeta de crédito en un libro mensual claro y privado.
+      </p>
+      <div class="lp-cta-row">
+        <a href={defaultRegisterHref} data-app-link="register" data-plan="free" class="btn btn-primary">
+          Empezar gratis
+        </a>
+        <a href="#funciones" data-app-link="demo" class="btn btn-outline">Explorar demostración</a>
+      </div>
+      <p class="lp-note">
+        Sin tarjeta requerida para el plan gratuito · Configuración en menos de 3 minutos.
+      </p>
+    </div>
+
+    <figure class="hero-mockup">
+      <picture class="illus-light">
+        <source
+          type="image/webp"
+          srcset="/assets/mockups/mockup-hero-suite-640.webp 640w, /assets/mockups/mockup-hero-suite-1100.webp 1100w"
+          sizes="(max-width: 959px) 100vw, 45vw"
+        />
+        <img
+          class="illus-light"
+          src="/assets/mockups/mockup-hero-suite.png"
+          alt="Vista previa de CierreMes en escritorio y móvil en modo claro"
+          width="1100"
+          height="610"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <picture class="illus-dark">
+        <source
+          type="image/webp"
+          srcset="/assets/mockups/mockup-hero-suite-dark-640.webp 640w, /assets/mockups/mockup-hero-suite-dark-1100.webp 1100w"
+          sizes="(max-width: 959px) 100vw, 45vw"
+        />
+        <img
+          class="illus-dark"
+          src="/assets/mockups/mockup-hero-suite-dark.png"
+          alt="Vista previa de CierreMes en escritorio y móvil en modo oscuro"
+          width="1100"
+          height="610"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </figure>
+  </div>
+</section>
