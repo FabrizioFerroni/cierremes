@@ -1,0 +1,42 @@
+---
+const faqs = [
+  {
+    q: '¿Necesito conectar mis claves bancarias?',
+    a: 'No. CierreMes nunca te pide credenciales bancarias. Puedes registrar movimientos a mano, importar desde Excel/CSV o subir el archivo de tu resumen para conciliarlo de forma privada.',
+    open: true,
+  },
+  {
+    q: '¿Cómo se contabilizan las compras en cuotas?',
+    a: 'Cada cuota se imputa al mes en que vence su resumen según las fechas de cierre configuradas para tu tarjeta. Así tu gasto mensual refleja lo que realmente pagas cada mes.',
+    open: false,
+  },
+  {
+    q: '¿Puedo usar cuentas en distintas monedas?',
+    a: 'Sí. Cada cuenta mantiene su moneda original (por ejemplo ARS o USD) y el tablero consolida el total en tu moneda base con el tipo de cambio que registres.',
+    open: false,
+  },
+  {
+    q: '¿Puedo cancelar o exportar mis datos cuando quiera?',
+    a: 'Sí. Tus datos te pertenecen: puedes exportar todos tus movimientos a Excel/CSV en cualquier momento y eliminar tu cuenta de forma definitiva desde tu perfil.',
+    open: false,
+  },
+];
+---
+
+<section id="faq" data-section="faq" class="lp-section">
+  <div class="lp-container">
+    <h2 class="lp-h2">Preguntas frecuentes</h2>
+    <p class="lp-sub">Respuestas directas sobre privacidad, bancos y tarjetas.</p>
+    <div class="faq-list">
+      {faqs.map((item) => (
+        <details class="faq-item" open={item.open}>
+          <summary class="faq-q" data-faq-q>
+            {item.q}
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-a">{item.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

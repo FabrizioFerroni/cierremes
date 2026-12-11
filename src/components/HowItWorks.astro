@@ -1,0 +1,35 @@
+---
+const steps = [
+  {
+    idx: '1',
+    title: 'Configura tus cuentas y moneda base',
+    desc: 'Crea tus cuentas bancarias, billeteras, efectivo y tarjetas con su saldo inicial. Personaliza las categorías base a tu medida.',
+  },
+  {
+    idx: '2',
+    title: 'Registra gastos, cuotas y suscripciones',
+    desc: 'Carga un gasto desde el móvil en menos de 2 minutos. Las cuotas y suscripciones se asignan automáticamente al cierre correspondiente.',
+  },
+  {
+    idx: '3',
+    title: 'Concilia y cierra tu mes con calma',
+    desc: 'Recibe aviso 1 día antes del vencimiento de tu tarjeta, compara contra el resumen del banco y revisa en qué se fue tu dinero.',
+  },
+];
+---
+
+<section id="como-funciona" data-section="como-funciona" class="lp-section">
+  <div class="lp-container">
+    <h2 class="lp-h2">Cómo funciona en 3 pasos</h2>
+    <p class="lp-sub">Pasa de cero a tener claridad mensual en menos de tres minutos.</p>
+    <div class="steps-grid">
+      {steps.map((step) => (
+        <article class="step-box" data-step>
+          <div class="step-idx">{step.idx}</div>
+          <h3 class="feat-title">{step.title}</h3>
+          <p class="feat-desc">{step.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

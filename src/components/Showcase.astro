@@ -1,0 +1,94 @@
+---
+const items = [
+  {
+    title: 'Ahorro',
+    desc: 'Visualiza tu margen mensual real y separa reservas en tu moneda base o en USD.',
+    light: '/assets/imagenes/ahorro-light.png',
+    lightWebp: '/assets/imagenes/ahorro-light-640.webp',
+    dark: '/assets/imagenes/ahorro-dark.png',
+    darkWebp: '/assets/imagenes/ahorro-dark-640.webp',
+    alt: 'Ahorro mensual en CierreMes',
+  },
+  {
+    title: 'Cuotas de tarjeta',
+    desc: 'Seguimiento 1/N por fecha de cierre y aviso de cuotas próximas a terminar.',
+    light: '/assets/imagenes/cuotas-light.png',
+    lightWebp: '/assets/imagenes/cuotas-light-640.webp',
+    dark: '/assets/imagenes/cuotas-dark.png',
+    darkWebp: '/assets/imagenes/cuotas-dark-640.webp',
+    alt: 'Cuotas de tarjeta de crédito en CierreMes',
+  },
+  {
+    title: 'Suscripciones',
+    desc: 'Servicios recurrentes en ARS o USD imputados automáticamente al resumen correspondiente.',
+    light: '/assets/imagenes/suscripciones-light.png',
+    lightWebp: '/assets/imagenes/suscripciones-light-640.webp',
+    dark: '/assets/imagenes/suscripciones-dark.png',
+    darkWebp: '/assets/imagenes/suscripciones-dark-640.webp',
+    alt: 'Suscripciones recurrentes en CierreMes',
+  },
+  {
+    title: 'Cierre del mes',
+    desc: 'Concilia resúmenes y entiende en qué se fue tu dinero en menos de diez minutos.',
+    light: '/assets/imagenes/cierre-mes-light.png',
+    lightWebp: '/assets/imagenes/cierre-mes-light-640.webp',
+    dark: '/assets/imagenes/cierre-mes-dark.png',
+    darkWebp: '/assets/imagenes/cierre-mes-dark-640.webp',
+    alt: 'Cierre del mes en CierreMes',
+  },
+];
+---
+
+<section class="lp-section">
+  <div class="lp-container">
+    <h2 class="lp-h2">Cada parte de tu mes, en su lugar</h2>
+    <p class="lp-sub">
+      Ahorro, cuotas de tarjeta, suscripciones y cierre mensual con la misma claridad visual en modo claro y
+      oscuro.
+    </p>
+    <div class="illus-grid">
+      {items.map((item) => (
+        <figure class="illus-card">
+          <div class="illus-frame">
+            <picture class="illus-light">
+              <source
+                type="image/webp"
+                srcset={`${item.lightWebp} 640w`}
+                sizes="(max-width: 639px) 100vw, (max-width: 959px) 50vw, 25vw"
+              />
+              <img
+                class="illus-light"
+                src={item.light}
+                alt={item.alt}
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <picture class="illus-dark">
+              <source
+                type="image/webp"
+                srcset={`${item.darkWebp} 640w`}
+                sizes="(max-width: 639px) 100vw, (max-width: 959px) 50vw, 25vw"
+              />
+              <img
+                class="illus-dark"
+                src={item.dark}
+                alt={`${item.alt} en modo oscuro`}
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <figcaption class="illus-body">
+            <div class="illus-title">{item.title}</div>
+            <p class="illus-desc">{item.desc}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
