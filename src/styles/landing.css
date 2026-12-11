@@ -214,9 +214,20 @@ a {
 .icon-btn[data-theme-toggle] {
   border: 0;
   background: transparent;
+  box-shadow: none;
 }
 
-.icon-btn[data-theme-toggle]:focus,
+.icon-btn[data-theme-toggle]:hover {
+  border: 0;
+  box-shadow: none;
+  background: var(--muted);
+}
+
+.icon-btn[data-theme-toggle]:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
 .icon-btn[data-theme-toggle]:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
@@ -249,6 +260,12 @@ a {
   border-top: 1px solid var(--border);
 }
 
+.mobile-menu-actions .btn {
+  height: 44px;
+  min-height: 44px;
+  line-height: 1;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -267,9 +284,12 @@ a {
 }
 
 .btn-sm {
+  height: 36px;
   min-height: 36px;
   padding: 0 14px;
   font-size: 13.5px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .btn-primary {
