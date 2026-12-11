@@ -843,11 +843,20 @@ svg {
   color: var(--ink-2);
 }
 
+[data-theme="dark"] .lp-footer-credit {
+  color: var(--ink);
+  background: var(--bg);
+}
+
 .lp-footer-credit-link {
   color: var(--brand);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+[data-theme="dark"] .lp-footer-credit-link {
+  color: #68D3AE;
 }
 
 .lp-footer-credit-link:hover {
