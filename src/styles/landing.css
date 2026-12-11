@@ -211,6 +211,28 @@ a {
   cursor: pointer;
 }
 
+.icon-btn[data-theme-toggle] {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.icon-btn[data-theme-toggle]:hover {
+  border: 0;
+  box-shadow: none;
+  background: var(--muted);
+}
+
+.icon-btn[data-theme-toggle]:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.icon-btn[data-theme-toggle]:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
 .icon-btn:hover {
   background: var(--muted);
 }
@@ -238,6 +260,12 @@ a {
   border-top: 1px solid var(--border);
 }
 
+.mobile-menu-actions .btn {
+  height: 44px;
+  min-height: 44px;
+  line-height: 1;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -256,9 +284,12 @@ a {
 }
 
 .btn-sm {
+  height: 36px;
   min-height: 36px;
   padding: 0 14px;
   font-size: 13.5px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .btn-primary {
@@ -289,6 +320,10 @@ a {
   width: 100%;
   padding: 48px 16px;
   border-bottom: 1px solid var(--border);
+}
+
+.lp-section[id] {
+  scroll-margin-top: 72px;
 }
 
 .lp-container {
@@ -325,9 +360,13 @@ a {
 
 .lp-cta-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 12px;
-  align-items: center;
+  align-items: stretch;
+}
+
+.lp-cta-row .btn {
+  width: 100%;
 }
 
 .lp-note {
@@ -799,6 +838,31 @@ svg {
   color: var(--ink-2);
 }
 
+.lp-footer-credit {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+[data-theme="dark"] .lp-footer-credit {
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.lp-footer-credit-link {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+[data-theme="dark"] .lp-footer-credit-link {
+  color: #68D3AE;
+}
+
+.lp-footer-credit-link:hover {
+  color: var(--ink);
+}
+
 .lp-footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -817,6 +881,16 @@ svg {
 
 /* Tablet (>= 640px) */
 @media (min-width: 640px) {
+  .lp-cta-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .lp-cta-row .btn {
+    width: auto;
+  }
+
   .lp-section {
     padding: 64px 28px;
   }
