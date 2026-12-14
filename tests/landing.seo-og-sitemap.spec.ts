@@ -24,6 +24,10 @@ test.describe('SEO avanzado: Open Graph, sitemap y noindex', () => {
         expect(content.toLowerCase()).not.toContain('noindex');
       }
 
+      // Un único h1 en el documento (sin contaminación de astro-dev-toolbar)
+      await expect(page.locator('astro-dev-toolbar')).toHaveCount(0);
+      await expect(page.locator('h1')).toHaveCount(1);
+
       // Open Graph completo
       await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
       await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'CierreMes');
